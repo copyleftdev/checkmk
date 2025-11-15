@@ -16,6 +16,7 @@ import operator
 import os
 import pickle
 import pprint
+import shlex
 import shutil
 import subprocess
 import time
@@ -702,7 +703,7 @@ class _RedisHelper:
         find (+spawn process) -> 0.14 seconds
         """
         result = subprocess.run(  # nosec B602 # BNS:248184
-            f"find {cmk.utils.paths.check_mk_config_dir / 'wato'} -type d -printf '%T@\n' -o -name .wato -printf '%T@\n' | sort -n | tail -6 | uniq",
+            f"find {shlex.quote(str(cmk.utils.paths.check_mk_config_dir / 'wato'))} -type d -printf '%T@\n' -o -name .wato -printf '%T@\n' | sort -n | tail -6 | uniq",
             shell=True,
             capture_output=True,
             check=True,
